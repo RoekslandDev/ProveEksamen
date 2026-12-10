@@ -1,29 +1,29 @@
 import express from "express";
 
 const app = express();
-const PORT = 3000;
+const PORT = 8080;
 
 app.use(express.static("public"));
 
 
 app.get("/", (req, res) => {
-  res.sendFile("beta.html", {root:"public"});
+  res.sendFile("", {root:"public"});
 });
 
 app.get("/arrangementer", (req, res) => {
-  res.sendFile("om.html", {root:"public"});
+  res.sendFile("", {root:"public"});
 });
 
 app.get("/arrangementer/:id", (req, res) => {
-  res.sendFile("om.html", {root:"public"});
+  res.sendFile("", {root:"public"});
 });
 
 app.get("/pamelding", (req, res) => {
-  res.sendFile("om.html", {root:"public"});
+  res.sendFile("", {root:"public"});
 });
 
 app.get("/paameldte", (req, res) => {
-  res.sendFile("om.html", {root:"public"});
+  res.sendFile("", {root:"public"});
 });
 
 app.use((req, res) => {
@@ -31,5 +31,5 @@ app.use((req, res) => {
 })
 
 app.listen(PORT, () => {
-    console.log("Serveren kjører på http://localhost:3000")
+    console.log("Serveren kjører på http://localhost:8080")
 });
