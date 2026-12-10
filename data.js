@@ -1,0 +1,1 @@
+export const arrangementer = ["1", "3", "4"];
