@@ -5,6 +5,7 @@ const app = express();
 const PORT = 8080;
 
 var pameldte = [];
+
 //Importert fra stack overflow, ikke spør meg hva det betyr, 
 //likt forklaring av lærer
 const emailRegex = /^([^@\s]+)@((?:[-a-z0-9]+\.)+[a-z]{2,})$/i;
@@ -32,7 +33,7 @@ app.get("/arrangementer/:id", (req, res) => {
         }
     })
     if (found) { res.render("arrangement.ejs", {arrangement: arrangement});}
-    else {res.render("404arrangement.ejs", {});}
+    else {res.status(404).render("404arrangement.ejs", {});}
            
 });
 
@@ -43,23 +44,30 @@ app.post("/pamelding", (req, res) => {
     epost: String(req.body.epost),
     aksepter: Boolean(req.body.aksepter)
   };
- /* if (!Number.isNaN && emailRegex.test(epost) && aksepter) {
+  if (!pamelding.id.isNaN && emailRegex.test(pamelding.epost) && pamelding.aksepter) {
   pameldte.push(pamelding);
-
+    for (let i = 0; i < arrangementer.length; i++) {
+        
+    }
   res.redirect("/paameldte")
-  } else {*/
+  } else {
     res.redirect("/invalidform")
- // }
+ }
 });
 
 app.get("/paameldte", (req, res) => {
-  res.render("404page.ejs", {});
+    
+  res.render("pameldte.ejs", {pameldte: pameldte, arrangementer: arrangementer});
 });
 
-app.get("/invalidform")
-app.use((req, res) => {
+app.get("/invalidform", (req, res) => {
     res.status(404).render("invalidform.ejs", {});
 })
+app.use((req, res) => {
+    res.status(404).render("404page.ejs", {});
+});
+
+
 
 app.listen(PORT, () => {
     console.log("Serveren kjører på http://localhost:8080")

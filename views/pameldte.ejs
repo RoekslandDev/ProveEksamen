@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Frontpage</title>
+</head>
+<body>
+    <h1>Påmeldte</h1>
+    
+        <%if (arrangementer.length === 0) { %>
+            <p>Ingen arrangementer</p>
+            <%} else if (pameldte.length === 0) {%>
+                <p>Ingen påmeldte</p>
+            <%} else {%>
+                <ul>
+                    <%arrangementer.forEach((arrangement) => {%>
+            <li><p><%=arrangement.id%>. <a href="/arrangementer/<%=arrangement.id%>"><%= arrangement.Navn%></a>
+                <% let counter = 0; pameldte.forEach((pameldt) => 
+                { if (pameldt.id == arrangement.id) {counter++}});%> <%=counter%> påmeldte</p></li>
+        <%})}%>
+    </ul>
+
+    <ul>
+        <%pameldte.forEach((pam) => {%>
+            <li><p><%=pam.navn%>: <% let target = {}; arrangementer.forEach((arr) => 
+                { if (arr.id == pam.id) {target = arr}});%>
+                <a href="/arrangementer/<%=target.id%>"></a><%= target.Navn%></p>
+        <%})%>
+    </ul>
+</body>
+</html>
