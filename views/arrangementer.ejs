@@ -14,7 +14,7 @@
             <%} else {%>
                 <ul>
                     <%arrangementer.forEach((arrangement) => {%>
-            <li><%= arrangement%></li>
+            <li><p><%=arrangement.id%>. <a href="/arrangementer/<%=arrangement.id%>"><%= arrangement.Navn%></a></p></li>
         <%})}%>
     </ul>
 </body>

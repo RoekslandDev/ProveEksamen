@@ -4,6 +4,7 @@ import {arrangementer} from "./data.js"
 const app = express();
 const PORT = 8080;
 
+var pameldte = [];
 //Importert fra stack overflow, ikke spør meg hva det betyr, 
 //likt forklaring av lærer
 const emailRegex = /^([^@\s]+)@((?:[-a-z0-9]+\.)+[a-z]{2,})$/i;
@@ -22,22 +23,33 @@ app.get("/arrangementer", (req, res) => {
 });
 
 app.get("/arrangementer/:id", (req, res) => {
-  res.render("404page.ejs", {});
+    let found = false;
+    let arrangement = {};
+    arrangementer.forEach((arrang) => {
+        if (!found) {
+            found = arrang.id == Number(req.params.id);
+            arrangement = arrang;
+        }
+    })
+    if (found) { res.render("arrangement.ejs", {arrangement: arrangement});}
+    else {res.render("404arrangement.ejs", {});}
+           
 });
 
 app.post("/pamelding", (req, res) => {
   const pamelding = {
     id: Number(req.body.id),
     navn: String(req.body.navn),
-    epost: String(req.body.epost)
+    epost: String(req.body.epost),
+    aksepter: Boolean(req.body.aksepter)
   };
-  if (!Number.isNaN && emailRegex.test(epost)) {
+ /* if (!Number.isNaN && emailRegex.test(epost) && aksepter) {
   pameldte.push(pamelding);
 
   res.redirect("/paameldte")
-  } else {
+  } else {*/
     res.redirect("/invalidform")
-  }
+ // }
 });
 
 app.get("/paameldte", (req, res) => {
@@ -46,7 +58,7 @@ app.get("/paameldte", (req, res) => {
 
 app.get("/invalidform")
 app.use((req, res) => {
-    res.status(404).render("404page.ejs", {});
+    res.status(404).render("invalidform.ejs", {});
 })
 
 app.listen(PORT, () => {
