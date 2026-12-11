@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>Frontpage</title>
+    <link rel="stylesheet" href="/style.css">
+    <title>Arrangement</title>
 </head>
 <body>
     <h1><%=arrangement.Navn%></h1>
@@ -22,12 +22,11 @@
       <label for="epost">Epost</label><br>
       <input id="epost" name="epost" type="email" required>
     </p>
+
+      <input id="id" name="id" type="hidden" value="<%=arrangement.id%>" required>
+
     <p>
-      <label for="id">Id til Arrangement</label><br>
-      <input id="id" name="id" type="number" required>
-    </p>
-    <p>
-      <label for="aksepter">Akspeter til <u>"terms of agreement"</u></label><br>
+      <label for="aksepter"><u>Jeg aksepterer vilkårene</u></label><br>
       <input id="aksepter" name="aksepter" type="checkbox" required>
     </p>
     <button type="submit">Påmeld</button>
